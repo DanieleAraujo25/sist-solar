@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema solar</title>
+  <style>
+  *{
+    margin: 0;
+    padding: 0;
+  }
+  body{
+    margin:0;
+    overflow: hidden;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.8));
+    background-color: black;
+ }
+  #sol{
+    position: relative;
+    width: 50px;
+    height:50px;
+    background-color: #FFD700;
+    border-radius: 50px;
+    box-shadow: 0 0 20px #f55e30;
+  }
+  .planeta{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 50Px white;
+    background-color: white;
+  }
+  #mercurio{
+    background-color: rgb(124,123,122);
+    box-shadow: 0 0 15px #e5f276;
+  }
+  #venus{
+    background-color: rgb(220,183,123);
+    box-shadow: 0 0 15px #d3de62;
+  }
+  #terra{
+    background-color: rgb(122, 213,170);
+    box-shadow: 0 0 20px #b7d86f;
+  }
+  #marte{
+    background-color: red;
+    box-shadow: 0 0 20px #848d44;
+  }
+  #jupter{
+    background-color: rgb(225, 149,0);
+    box-shadow: 0 0 20px #d68f75;
+  }
+  #saturno{
+    background-color: rgb(184, 155,0);
+    box-shadow: 0 0 20px #dcea46;
+  }
+  .anel{
+    position: absolute;
+    width: 60px;
+    height: 20px;
+    border-radius: 50%;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    background-color: transparent;
+    box-shadow: 0 0 40px #b95f3e, 0 0 60px #b95f3e, 0 0 100px #b95f3e;
+    
+  }
+  #urano{
+    background-color: rgb(124,123,122);
+    box-shadow: 0 0 20px #d0db99;
+  }
+  #neturno{
+    background-color: rgb(124.m,123,122);
+    box-shadow: 0 0 30px #d0d38e;
+  }
+  </style>
+</head>
+
+<body>
+  <div id="sol" class="fire">
+    <div class="planeta" id="mercurio"></div>
+     <div class="planeta" id="venus"></div>
+     <div class="planeta" id="terra"></div>
+     <div class="planeta" id="marte"></div>
+     <div class="planeta" id="jupter"></div>
+     <div class="planeta" id="saturno">
+       <div class="anel"></div>
+     </div>
+     <div class="planeta" id="urano"></div>
+     <div class="planeta" id="neturno"></div>
+  </div>
+  
+  <script>
+  const sol = document.getElementById("sol");
+  const mercurio = document.getElementById("mercurio");
+  const venus = document.getElementById("venus");
+  const terra = document.getElementById("terra");
+  const marte = document.getElementById("marte");
+  const jupter = document.getElementById("jupter");
+  const saturno = document.getElementById("saturno");
+  const urano = document.getElementById("urano");
+  const neturno = document.getElementById("neturno");
+  
+  const mercurioOrbitSpeed = 1.0;
+  const venusOrbitSpeed = 0.4;
+  const terraOrbitSpeed = 0.6;
+  const marteOrbitSpeed = 0.3;
+  const jupterOrbitSpeed = 0.7;
+  const saturnoOrbitSpeed = 0.3;
+  const uranoOrbitSpeed = 0.1;
+  const neturnoOrbitSpeed = 0.2;
+  
+  let mercurioAngle =0;
+  let venusAngle =0;
+  let terraAngle =0;
+  let marteAngle =0;
+  let jupterAngle =0;
+  let saturnoAngle =0;
+  let uranoAngle =0;
+  let neturnoAngle =0;
+  
+  function animate() {
+    mercurioAngle += mercurioOrbitSpeed;
+    venusAngle += venusOrbitSpeed;
+    terraAngle += terraOrbitSpeed;
+    marteAngle += marteOrbitSpeed;
+    jupterAngle += jupterOrbitSpeed;
+    saturnoAngle += saturnoOrbitSpeed;
+    uranoAngle += uranoOrbitSpeed;
+    neturnoAngle += neturnoOrbitSpeed;
+    
+    mercurio.style.transform = `rotate(${mercurioAngle}deg) translateX(80px)`;
+    venus.style.transform = `rotate(${venusAngle}deg) translateX(120px)`;
+    terra.style.transform = `rotate(${terraAngle}deg) translateX(160px)`;
+    marte.style.transform = `rotate(${marteAngle}deg) translateX(200px)`;
+    jupter.style.transform = `rotate(${jupterAngle}deg) translateX(240px)`;
+    saturno.style.transform = `rotate(${saturnoAngle}deg) translateX(300px)`;
+    urano.style.transform = `rotate(${uranoAngle}deg) translateX(340px)`; 
+    neturno.style.transform = `rotate(${neturnoAngle}deg) translateX(400px)`;
+    
+    requestAnimationFrame(animate);
+  }
+  
+  animate();
+  </script>
+</body>
+</html>
